@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giskard Labs — Coming Soon</title>
+  <meta name="description" content="Giskard Labs — Deep systems engineering, kernel-level insight, and infrastructure intelligence. Coming soon.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --accent: #00d4aa;
+      --accent-dim: rgba(0, 212, 170, 0.15);
+      --accent-glow: rgba(0, 212, 170, 0.4);
+      --text-primary: #e0e0e8;
+      --text-secondary: #7a7a8e;
+      --text-muted: #4a4a5a;
+      --border: rgba(255, 255, 255, 0.06);
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    canvas#grid {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.04;
+      pointer-events: none;
+    }
+
+    .vignette {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at center, transparent 40%, var(--bg-primary) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .scanline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.03) 2px,
+        rgba(0, 0, 0, 0.03) 4px
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 680px;
+      padding: 2rem;
+    }
+
+    .logo-mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      border: 1.5px solid rgba(0, 212, 170, 0.25);
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      position: relative;
+      background: rgba(0, 212, 170, 0.03);
+      animation: breathe 4s ease-in-out infinite;
+    }
+
+    .logo-mark::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent-glow), transparent 60%);
+      opacity: 0.15;
+      z-index: -1;
+    }
+
+    .logo-mark svg {
+      width: 32px;
+      height: 32px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @keyframes breathe {
+      0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 170, 0.05); }
+      50% { box-shadow: 0 0 40px rgba(0, 212, 170, 0.12); }
+    }
+
+    .header-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.4rem 0;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .title .labs {
+      font-weight: 300;
+    }
+
+    .tagline {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin: 0;
+      padding-left: 0.15em;
+    }
+
+    .header-group .tagline {
+      margin-bottom: 2.5rem;
+    }
+
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: var(--accent);
+      opacity: 0.4;
+      margin-bottom: 2.5rem;
+    }
+
+    .message {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--text-secondary);
+      margin-bottom: 3rem;
+      font-weight: 300;
+      text-align: center;
+    }
+
+    .message em {
+      color: var(--text-primary);
+      font-style: normal;
+      font-weight: 500;
+    }
+
+    .status-block {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      background: var(--bg-secondary);
+      margin-bottom: 3rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--accent-glow); }
+      50% { opacity: 0.6; box-shadow: 0 0 0 6px transparent; }
+    }
+
+    .status-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.05em;
+    }
+
+    .terminal-hint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .terminal-hint .prompt {
+      color: var(--accent);
+      opacity: 0.6;
+    }
+
+    .terminal-hint .cmd {
+      color: var(--text-secondary);
+    }
+
+    .terminal-hint .cursor-blink {
+      display: inline-block;
+      width: 7px;
+      height: 14px;
+      background: var(--accent);
+      opacity: 0.7;
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 0; }
+    }
+
+    .footer-quote {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+      line-height: 1.6;
+      max-width: 440px;
+      margin: 0 auto;
+      position: relative;
+      padding-top: 1.5rem;
+    }
+
+    .footer-quote::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 1px;
+      background: var(--text-muted);
+      opacity: 0.3;
+    }
+
+    .footer-quote .author {
+      display: block;
+      margin-top: 0.5rem;
+      font-style: normal;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      opacity: 0.6;
+    }
+
+    .fade-in {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .fade-in:nth-child(1) { animation-delay: 0.1s; }
+    .fade-in:nth-child(2) { animation-delay: 0.35s; }
+    .fade-in:nth-child(3) { animation-delay: 0.6s; }
+    .fade-in:nth-child(4) { animation-delay: 0.85s; }
+    .fade-in:nth-child(5) { animation-delay: 1.1s; }
+    .fade-in:nth-child(6) { animation-delay: 1.35s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 1.5rem; }
+      .message { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="grid"></canvas>
+  <div class="vignette"></div>
+  <div class="scanline"></div>
+
+  <div class="container">
+    <div class="fade-in">
+      <div class="header-group">
+        <div class="logo-mark">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 1v4M12 19v4M1 12h4M19 12h4"/>
+            <path d="M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+            <circle cx="12" cy="12" r="9" stroke-dasharray="4 3"/>
+          </svg>
+        </div>
+        <h1 class="title">Giskard <span class="labs">Labs</span></h1>
+        <p class="tagline">Systems Intelligence</p>
+      </div>
+    </div>
+
+    <div class="fade-in">
+      <div class="divider"></div>
+    </div>
+
+    <div class="fade-in">
+      <p class="message">
+        We're building something at the <em>kernel level</em>.<br>
+        Deep systems engineering, infrastructure security,<br>
+        and the kind of intelligence that defends what others can't see.
+      </p>
+    </div>
+
+    <div class="fade-in">
+      <div class="status-block">
+        <div class="status-dot"></div>
+        <span class="status-text">Systems initializing&hellip;</span>
+      </div>
+    </div>
+
+    <div class="fade-in">
+      <div class="terminal-hint">
+        <span class="prompt">$</span> <span class="cmd">giskard --init production</span><span class="cursor-blink"></span>
+      </div>
+    </div>
+
+    <div class="fade-in">
+      <div class="footer-quote">
+        &ldquo;The important thing is to keep them from harm. To protect them, 
+        and keep the larger peace.&rdquo;
+        <span class="author">&mdash; R. Giskard Reventlov, Foundation&rsquo;s Edge</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('grid');
+    const ctx = canvas.getContext('2d');
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function drawGrid() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = 'rgba(0, 212, 170, 0.3)';
+      ctx.lineWidth = 0.5;
+
+      const spacing = 60;
+
+      for (let x = 0; x < canvas.width; x += spacing) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvas.height);
+        ctx.stroke();
+      }
+
+      for (let y = 0; y < canvas.height; y += spacing) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+      }
+    }
+
+    function drawFloatingParticles(time) {
+      const particleCount = 25;
+      for (let i = 0; i < particleCount; i++) {
+        const x = ((i * 137.508 + time * 0.01) % canvas.width);
+        const y = ((i * 97.31 + time * 0.008 + Math.sin(time * 0.001 + i) * 30) % canvas.height);
+        const alpha = 0.15 + Math.sin(time * 0.002 + i) * 0.1;
+
+        ctx.beginPath();
+        ctx.arc(x, y, 1.5, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(0, 212, 170, ${alpha})`;
+        ctx.fill();
+      }
+    }
+
+    function animate(time) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawGrid();
+      drawFloatingParticles(time);
+      requestAnimationFrame(animate);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
