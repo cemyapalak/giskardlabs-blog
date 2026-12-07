@@ -26,6 +26,12 @@ A PTP-capable NIC carries its own Physical Hardware Clock (PHC, exposed as `/dev
 
 If `systemd` launches `ptp4l` before the system clock is valid and before `phc2sys` has aligned `/dev/ptp0`, the NIC becomes an authoritative Grandmaster for 1970. Downstream sensors and peer compute nodes lock cleanly onto the wire, report "PTP locked," and stamp packets in January 1970 until the clock snaps forward 56 years.
 
+## Why This Bug Survives Bench Testing
+
+1. **Warm reboots keep the PHC alive:** Soft reboots leave standby power and an already-initialized NIC PHC ticking near the current year; the zeroed PHC only appears after a full AC/DC power pull.
+2. **Lab networks hide missing boot gates:** Dev benches have fast, always-reachable NTP; air-gapped field segments or slow cellular bring-up let `ptp4l` beat external time sync on every cold boot.
+3. **Green PTP dashboards lie:** Downstream slaves report `PTP locked` with sub-microsecond offset because they are tightly locked to a Grandmaster broadcasting January 1, 1970.
+
 ## Four Failures Caused by a 56-Year Clock Jump
 
 1. **TLS and mTLS handshakes fail:** X.509 `notBefore` checks reject valid current certificates as 56 years in the future, breaking telemetry, OTA clients, registries, and attestation verifiers.

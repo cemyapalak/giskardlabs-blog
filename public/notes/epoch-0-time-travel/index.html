@@ -174,6 +174,16 @@
             <p class="diagram-caption">Figure 1. Cold-boot PTP advertisement race versus gated PHC initialization.</p>
           </div>
 
+          <h2>Why This Bug Survives Bench Testing and Code Review</h2>
+          <p>
+            Cold-boot clock races have a habit of escaping dev benches and closing as "cannot reproduce" for three mechanical reasons:
+          </p>
+          <ul>
+            <li><strong>Warm reboots keep the PHC alive.</strong> Running <code>reboot</code> preserves standby rail voltage and leaves an already-initialized NIC PHC ticking near the current year. The zeroed PHC only appears after a full AC/DC power pull.</li>
+            <li><strong>Lab networks hide missing boot gates.</strong> Office test benches sit on networks with fast, always-reachable NTP servers. In the field (air-gapped Ethernet segments, offline cold starts, or cellular backhaul that takes 20 seconds to negotiate), <code>ptp4l</code> wins the startup race against external time sync every single time.</li>
+            <li><strong>Green PTP dashboards lie.</strong> Downstream sensors report <code>PTP locked</code> and sub-microsecond <code>offsetFromMaster</code> because the protocol worked as designed. Every slave is tightly synchronized to a Grandmaster confidently broadcasting January 1, 1970.</li>
+          </ul>
+
           <h2>Four Things That Break When Time Jumps 56 Years</h2>
           <p>
             Time jumps are rarely caught as a single obvious error. Instead, they show up as four unrelated-looking failures across security and runtime stacks:
@@ -217,7 +227,15 @@ int main(void) {
 }</code></pre>
 
           <p>
-            Step the VM clock while that loop runs (<code>date -s "1970-01-01 00:00:00"</code> then restore it). <code>rt</code> leaps across decades; <code>mono</code> ticks cleanly by 1.000s every iteration. Any timeout, heartbeat, or rate limiter built on <code>CLOCK_REALTIME</code> is a bug waiting for a dead coin cell.
+            Step the VM clock while that loop runs (<code>date -s "1970-01-01 00:00:00"</code> then restore it). <code>rt</code> leaps across 56 years (~1.79 billion seconds in a single tick); <code>mono</code> advances cleanly by ~1.000s every iteration:
+          </p>
+
+<pre><code class="language-text">rt=12.104821011          mono=14.002114502   # cold boot before sync (1970-01-01)
+rt=13.105004289          mono=15.002297780
+rt=1796515214.105192440  mono=16.002485931   # +1,796,515,201s wall jump; +1.000s mono</code></pre>
+
+          <p>
+            Any timeout, watchdog, or rate limiter that computes <code>now - start</code> against <code>CLOCK_REALTIME</code> is a bug waiting for a dead coin cell.
           </p>
 
           <div class="diagram-box" role="img" aria-label="Linux clock domain propagation from NTP/GPS to PTP slaves alongside CLOCK_REALTIME step jump versus continuous CLOCK_MONOTONIC plot">

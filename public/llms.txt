@@ -4,7 +4,7 @@
 
 ## Summary
 
-Cem Alp Yapalak is a Systems and Platform Security Engineer with 14 years of experience building and hardening Linux systems. Background spans an EAL4+ Common Criteria firewall and DDoS platform, NATO CCDCOE Locked Shields Blue Team defense, a 30,000+ user Zero-Trust PAM rollout, and production embedded Linux for physical AI compute. Outside work, he publishes clean-room lab notes and verification tooling on firmware boot chains, kernel isolation, hardware attestation, and GPU security.
+Cem Alp Yapalak is a Systems and Platform Security Engineer with 14 years of experience building and hardening Linux systems. Background spans an EAL4+ Common Criteria firewall and DDoS platform, NATO CCDCOE Locked Shields Blue Team defense, a 30,000+ user Zero-Trust PAM rollout, and production embedded Linux for physical AI compute. Outside work, he publishes clean-room technical notes on firmware boot chains, kernel isolation, hardware attestation, and GPU security.
 
 ## Core Focus Areas & Research Multipliers
 
@@ -19,7 +19,7 @@ Cem Alp Yapalak is a Systems and Platform Security Engineer with 14 years of exp
 
 ## Upcoming Labs & Research Notes
 
-- **Defending GPU Clusters After NVIDIAScape (CVE-2025-23266)** (next): Isolating the createContainer hook escape, enforcing CDI and eBPF/seccomp runtime boundaries, and shipping Kubernetes admission controls (gpu-admission-guard).
+- **Defending GPU Clusters After NVIDIAScape (CVE-2025-23266)** (next): Isolating the createContainer hook escape, enforcing CDI and eBPF/seccomp runtime boundaries, and building Kubernetes admission controls.
 - **Data Center vs. Edge GPU Trust Boundaries** (queued): Comparing bare-metal data-center firmware and Confidential Computing (OpenBMC, Redfish, IOMMU/DMA, Hopper/Blackwell CC, SPDM) against edge Jetson chains (ROM, TF-A/OP-TEE, dm-verity, physical access).
 
 ## Canonical Links & Security Posture
@@ -28,5 +28,4 @@ Cem Alp Yapalak is a Systems and Platform Security Engineer with 14 years of exp
 - Atom Feed: https://giskardlabs.io/atom.xml
 - Sitemap: https://giskardlabs.io/sitemap.xml
 - LinkedIn: https://www.linkedin.com/in/cemyapalak/
-- GitHub: https://github.com/cemyapalak
 - Contact Security: No personal email or phone numbers are published on this host. Strict CSP, zero trackers, static HTML/CSS only.
