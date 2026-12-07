@@ -36,7 +36,7 @@ If `systemd` launches `ptp4l` before the system clock is valid and before `phc2s
 ## Clock Domain Propagation (ASCII View)
 
 ```text
-NTP / GPS / RTC -> CLOCK_REALTIME --(phc2sys -w)--> /dev/ptp0 (PHC) --[gate]--> ptp4l (GM) -> PTP Slaves
+NTP / GPS / RTC -> CLOCK_REALTIME --(phc2sys TAI)--> /dev/ptp0 (PHC) --[gate]--> ptp4l (GM) -> PTP Slaves
 
 CLOCK_REALTIME :  1970 ----------+ (sync snap: +56 yr step)
                                  +---------> 2026
@@ -52,10 +52,10 @@ CLOCK_MONOTONIC:  0s ------------/---------> continuous (+1s/tick, never steps)
 
 ## Engineering Fix (Four Layers)
 
-1. **Gate PTP advertisement behind validated time:** Order `ptp4l.service` after `time-sync.target` and a `phc-init.service` oneshot that verifies the clock floor and aligns `/dev/ptp0` before advertising Grandmaster status.
-2. **Separate initial step from runtime slew (GM vs. slaves):** On a Grandmaster, `phc2sys` servos `/dev/ptp0` from `CLOCK_REALTIME` (`phc2sys -s CLOCK_REALTIME -c /dev/ptp0 -w -F 0.00002 -S 0.0`, reading the 37s UTC-TAI offset from `ptp4l`). On PTP slaves, configure `first_step_threshold 0.00002` and `step_threshold 0.0` in `ptp4l.conf` so steady-state drift only slews smoothly.
+1. **Gate PTP advertisement behind validated time:** Order `ptp4l.service` after `time-sync.target` (with a wait-sync provider such as `systemd-time-wait-sync.service` or `chrony-wait.service` enabled, since `time-sync.target` is passive) and a `phc-init.service` oneshot that seeds `/dev/ptp0` in **TAI** (`CLOCK_REALTIME + 37s`, or `phc2sys -s CLOCK_REALTIME -c /dev/ptp0 -O -37` rather than bare `phc_ctl set`, which writes raw UTC).
+2. **Separate initial step from runtime slew without deadlocks (GM vs. slaves):** On a Grandmaster, run continuous `phc2sys.service` *after* `ptp4l.service` (`phc2sys -s CLOCK_REALTIME -c /dev/ptp0 -w -F 0.00002 -S 0.0`; `-w` waits for `ptp4l` to fetch the live 37s UTC-TAI offset, so never place `-w` before `ptp4l`). On PTP slaves, configure `first_step_threshold 0.00002` and `step_threshold 0.0` in `ptp4l.conf` so steady-state drift only slews smoothly.
 3. **Clamp the boot floor and log monotonic offsets:** PID 1 (`systemd` `clock_apply_epoch()`) clamps `CLOCK_REALTIME` to `TIME_EPOCH` (`SOURCE_DATE_EPOCH` / `/usr/lib/clock-epoch`), though `SOURCE_DATE_EPOCH=0` breaks that floor and PID 1 never initializes an independent NIC PHC. Flag unsynced clocks as degraded in health telemetry and log monotonic uptime alongside wall time in early-boot forensic records.
-4. **Verify on full cold power-cycles:** Warm reboots mask uninitialized PHCs. Test with main power pulled and verify `timedatectl status`, `phc_ctl /dev/ptp0 get`, `pmc -u -b 0 'GET CURRENT_DATA_SET' 'GET TIME_STATUS_NP'`, `systemd-analyze critical-chain ptp4l.service`, and `journalctl -b`.
+4. **Verify on full cold power-cycles:** Warm reboots mask uninitialized PHCs. Test with main power pulled and verify `timedatectl status`, `phc_ctl /dev/ptp0 get`, `printf "GET CURRENT_DATA_SET\nGET TIME_STATUS_NP\n" | pmc -u -b 0`, `systemd-analyze critical-chain ptp4l.service`, and `journalctl -b`.
 
 ## Takeaway
 

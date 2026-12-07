@@ -239,7 +239,7 @@ int main(void) {
 
               <line x1="258" y1="72" x2="258" y2="96" stroke="#00d4aa" stroke-width="1.4"/>
               <polygon points="254,95 258,102 262,95" fill="#00d4aa"/>
-              <text x="266" y="91" fill="#00d4aa" font-family="ui-monospace, monospace" font-size="9.5">phc2sys -w</text>
+              <text x="266" y="91" fill="#00d4aa" font-family="ui-monospace, monospace" font-size="9">phc2sys (TAI)</text>
 
               <rect x="186" y="103" width="144" height="32" rx="4" fill="#0f141a" stroke="#d97757"/>
               <text x="258" y="123" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="10.5">/dev/ptp0 (PHC)</text>
@@ -338,8 +338,12 @@ int main(void) {
 
           <h3>1. Gate PTP Advertisement Behind Validated Time</h3>
           <p>
-            Never let <code>ptp4l</code> start as a Grandmaster until the system clock is above a sane floor and <code>phc2sys</code> has performed its initial alignment. In <code>systemd</code>, make the dependency explicit rather than hoping boot timing happens to work:
+            Never let <code>ptp4l</code> start as a Grandmaster until the system clock is above a sane floor and <code>/dev/ptp0</code> has been seeded in <strong>TAI</strong> (37 seconds ahead of UTC). Note two common <code>systemd</code> and <code>linuxptp</code> traps:
           </p>
+          <ul>
+            <li><code>time-sync.target</code> is a passive target (<code>systemd.special(7)</code>). Ordering a unit <code>After=time-sync.target</code> only blocks if a wait-sync provider such as <code>systemd-time-wait-sync.service</code> or <code>chrony-wait.service</code> is enabled.</li>
+            <li>Bare <code>phc_ctl /dev/ptp0 set</code> copies raw <code>CLOCK_REALTIME</code> (UTC) straight into the PHC without the 37-second TAI offset. Pass an explicit TAI timestamp (<code>CLOCK_TAI</code> or UTC + 37s) in your pre-<code>ptp4l</code> oneshot, or seed via <code>phc2sys -s CLOCK_REALTIME -c /dev/ptp0 -O -37</code> before advertising GM status.</li>
+          </ul>
 
 <pre><code class="language-ini">[Unit]
 Description=PTP Grandmaster Daemon
@@ -351,16 +355,12 @@ Requires=phc-init.service
 ExecStart=/usr/sbin/ptp4l -f /etc/linuxptp/ptp4l.conf -i eth0
 Restart=on-failure</code></pre>
 
-          <p>
-            Pair that with a tiny oneshot <code>phc-init.service</code> that refuses to succeed while <code>CLOCK_REALTIME</code> is still in 1970 (or steps <code>/dev/ptp0</code> via <code>phc_ctl /dev/ptp0 set</code> once system time crosses a verified floor).
-          </p>
-
           <h3>2. Separate Initial Step From Runtime Slew (GM vs. Slaves)</h3>
           <p>
-            Keep the servo roles distinct. On a <strong>Grandmaster</strong>, <code>ptp4l</code> advertises the PHC while <code>phc2sys</code> servos <code>/dev/ptp0</code> from <code>CLOCK_REALTIME</code>. Pass <code>-F 0.00002</code> (<code>first_step_threshold</code>, 20 microseconds) for a single startup step, <code>-S 0.0</code> (<code>step_threshold</code>) to disable stepping during steady-state operation, and <code>-w</code> so <code>phc2sys</code> reads the current UTC-TAI offset (37 seconds) from <code>ptp4l</code> rather than hardcoding zero:
+            Keep the startup order deadlock-free and keep servo roles distinct. Once <code>phc-init.service</code> has seeded <code>/dev/ptp0</code> in TAI and <code>ptp4l.service</code> is up, start continuous <code>phc2sys.service</code> (<code>After=ptp4l.service</code>) to servo <code>/dev/ptp0</code> from <code>CLOCK_REALTIME</code>. Passing <code>-w</code> instructs <code>phc2sys</code> to query the live UTC-TAI offset from <code>ptp4l</code> (so never put <code>phc2sys -w</code> <em>before</em> <code>ptp4l</code>, or they deadlock). Use <code>-F 0.00002</code> (<code>first_step_threshold</code>, 20 microseconds) for initial alignment and <code>-S 0.0</code> (<code>step_threshold</code>) to disable runtime stepping:
           </p>
 
-<pre><code class="language-sh"># Grandmaster: servo NIC PHC from CLOCK_REALTIME (step once at start, slew thereafter)
+<pre><code class="language-sh"># Grandmaster continuous servo (runs After=ptp4l.service; slews smoothly after start)
 phc2sys -s CLOCK_REALTIME -c /dev/ptp0 -w -F 0.00002 -S 0.0</code></pre>
 
           <p>
@@ -386,11 +386,11 @@ summary_interval        0</code></pre>
 <pre><code class="language-sh"># 1. Confirm system clock and NTP/sync status
 timedatectl status
 
-# 2. Read the NIC PHC directly (verify it is not near 0 / 1970)
+# 2. Read the NIC PHC directly (verify it is in TAI, not near 0 / 1970)
 phc_ctl /dev/ptp0 get
 
-# 3. Inspect PTP port state, offset, and GM identity
-pmc -u -b 0 'GET CURRENT_DATA_SET' 'GET TIME_STATUS_NP'
+# 3. Inspect PTP port state, offset, and GM identity via local Unix socket
+printf "GET CURRENT_DATA_SET\nGET TIME_STATUS_NP\n" | pmc -u -b 0
 
 # 4. Verify systemd actually waited on time-sync.target
 systemd-analyze critical-chain ptp4l.service
@@ -414,8 +414,8 @@ journalctl -b --no-pager | head -n 30</code></pre>
 
     <footer class="footer">
       <blockquote class="quote">
-        <p>"The important thing is to keep them from harm. To protect them, and keep the larger peace."</p>
-        <footer>R. Giskard Reventlov · Foundation's Edge</footer>
+        <p>"A robot may not harm humanity, or, through inaction, allow humanity to come to harm."</p>
+        <footer>Zeroth Law · R. Giskard Reventlov · Isaac Asimov, Robots and Empire</footer>
       </blockquote>
       <div class="footer-meta">
         <span>giskardlabs.io · Cem Alp Yapalak</span>
