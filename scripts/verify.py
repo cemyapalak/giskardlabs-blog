@@ -10,7 +10,8 @@ Gates:
   4. Internal Link & Asset Integrity
   5. JSON-LD, XML (sitemap/atom) & Cross-Index Consistency
   6. Real Code Compilation (C with -std=c11 -Wall -Wextra -Werror, bash -n, JSON)
-  7. .gitignore OPSEC Guard
+  7. Visual Diagram Standard (>= 1 inline SVG diagram per article, zero external raster images)
+  8. .gitignore OPSEC Guard
 """
 
 import html as html_lib
@@ -315,7 +316,31 @@ def gate_6_code_snippets():
         ok("CODE", f"Compiled/checked snippets: {c_checked} C (-std=c11 -Wall -Wextra -Werror), {sh_checked} shell (bash -n), {json_checked} JSON")
 
 
-def gate_7_gitignore():
+def gate_7_visual_standard():
+    notes_dir = PUBLIC / "notes"
+    diagram_rx = re.compile(r'<div\s+class="diagram-box"[^>]*>.*?<svg\b.*?</svg>.*?</div>', re.DOTALL | re.IGNORECASE)
+    ext_img_rx = re.compile(r'<img\b[^>]*src="https?://', re.IGNORECASE)
+    total_diagrams = 0
+    articles = 0
+
+    if notes_dir.is_dir():
+        for note_html in sorted(notes_dir.glob("*/index.html")):
+            articles += 1
+            rel = note_html.relative_to(ROOT)
+            text = note_html.read_text(encoding="utf-8")
+            diagrams = diagram_rx.findall(text)
+            if not diagrams:
+                fail("VISUAL", f"{rel}: published technical article must include at least 1 deterministic inline SVG diagram in .diagram-box")
+            else:
+                total_diagrams += len(diagrams)
+            if ext_img_rx.search(text):
+                fail("VISUAL", f"{rel}: external <img> URLs are forbidden (use deterministic local/inline SVG diagrams)")
+
+    if not any(e.startswith("[VISUAL]") for e in errors):
+        ok("VISUAL", f"{total_diagrams} deterministic inline SVG diagram(s) verified across {articles} article(s); zero external raster images")
+
+
+def gate_8_gitignore():
     gi = ROOT / ".gitignore"
     if not gi.is_file():
         fail("GITIGNORE", "Missing .gitignore")
@@ -345,7 +370,8 @@ def main():
     gate_4_links()
     gate_5_structured_data_and_cross_index()
     gate_6_code_snippets()
-    gate_7_gitignore()
+    gate_7_visual_standard()
+    gate_8_gitignore()
 
     print("=== giskardlabs.io Verification Report ===")
     for line in checks_passed:

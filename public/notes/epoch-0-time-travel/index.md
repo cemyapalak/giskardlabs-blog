@@ -33,6 +33,16 @@ If `systemd` launches `ptp4l` before the system clock is valid and before `phc2s
 3. **Forensic timelines fracture:** Early-boot `journald` and kernel logs dated 1970 split from runtime logs dated 2026.
 4. **Persisted cache and token TTL state misbehaves:** Rate limiters and caches written across an epoch jump lock out or expire unpredictably.
 
+## Clock Domain Propagation (ASCII View)
+
+```text
+NTP / GPS / RTC -> CLOCK_REALTIME --(phc2sys -w)--> /dev/ptp0 (PHC) --[gate]--> ptp4l (GM) -> PTP Slaves
+
+CLOCK_REALTIME :  1970 ----------+ (sync snap: +56 yr step)
+                                 +---------> 2026
+CLOCK_MONOTONIC:  0s ------------/---------> continuous (+1s/tick, never steps)
+```
+
 ## Choosing the Right Linux Clock
 
 - `CLOCK_MONOTONIC`: Never steps (slews only), no leap seconds. Use for watchdogs, timeouts, control loops, and elapsed durations.
