@@ -1,0 +1,32 @@
+# Giskard Labs (giskardlabs.io)
+
+> Independent Silicon-to-OS and GPU security research site by Cem Alp Yapalak (San Francisco Bay Area).
+
+## Summary
+
+Cem Alp Yapalak is a Systems and Platform Security Engineer with 14 years of experience building and hardening Linux systems. Background spans an EAL4+ Common Criteria firewall and DDoS platform, NATO CCDCOE Locked Shields Blue Team defense, a 30,000+ user Zero-Trust PAM rollout, and production embedded Linux for physical AI compute. Outside work, he publishes clean-room lab notes and verification tooling on firmware boot chains, kernel isolation, hardware attestation, and GPU security.
+
+## Core Focus Areas & Research Multipliers
+
+- **Embedded Linux & Firmware Boot Chains:** Custom Yocto BSPs, device trees, and bare-metal bring-up on NVIDIA Jetson Orin and Thor; comparative analysis of edge boot chains (ROM, TF-A/OP-TEE, U-Boot/UEFI) and bare-metal data-center firmware (OpenBMC, Redfish, IOMMU/DMA).
+- **Kernel Hardening & Runtime Isolation:** KSPP hardening, kernel driver fuzzing, C reproducers, dm-verity, and read-only root filesystems, alongside research in eBPF, LSM, seccomp, Container Device Interface (CDI), microVM boundaries, and Rust security tooling.
+- **Hardware Attestation & GPU Security (Independent Lab Research):** TPM2, Measured Boot, Confidential Computing (SEV-SNP, TDX, ARM CCA, NVIDIA CC), SPDM, and remote attestation with nvtrust and NRAS.
+- **Network Security, Forensics & Fleet Integrity:** Packet-level defense, Zero-Trust architecture, chain-of-custody forensic capture, A/B OTA resilience, and incident root-cause analysis across deployed fleets.
+
+## Published Notes
+
+- [Can an Embedded Linux System Time-Travel to 1970?](https://giskardlabs.io/notes/epoch-0-time-travel/) ([Markdown](https://giskardlabs.io/notes/epoch-0-time-travel/index.md)) (2026-12-06): Unix Epoch 0, systemd boot ordering, PTP hardware clocks, and why uncalibrated boot clocks break TLS, logs, and sensor timestamps.
+
+## Upcoming Labs & Research Notes
+
+- **Defending GPU Clusters After NVIDIAScape (CVE-2025-23266)** (next): Isolating the createContainer hook escape, enforcing CDI and eBPF/seccomp runtime boundaries, and shipping Kubernetes admission controls (gpu-admission-guard).
+- **Data Center vs. Edge GPU Trust Boundaries** (queued): Comparing bare-metal data-center firmware and Confidential Computing (OpenBMC, Redfish, IOMMU/DMA, Hopper/Blackwell CC, SPDM) against edge Jetson chains (ROM, TF-A/OP-TEE, dm-verity, physical access).
+
+## Canonical Links & Security Posture
+
+- Website: https://giskardlabs.io/
+- Atom Feed: https://giskardlabs.io/atom.xml
+- Sitemap: https://giskardlabs.io/sitemap.xml
+- LinkedIn: https://www.linkedin.com/in/cemyapalak/
+- GitHub: https://github.com/cemyapalak
+- Contact Security: No personal email or phone numbers are published on this host. Strict CSP, zero trackers, static HTML/CSS only.

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giskard Labs · Cem Alp Yapalak · Systems &amp; Platform Security</title>
+  <meta name="description" content="Giskard Labs by Cem Alp Yapalak. Clean-room engineering notes and open-source tools on embedded Linux, firmware boot chains, kernel and runtime isolation, hardware attestation, and GPU security.">
+  <meta name="author" content="Cem Alp Yapalak">
+  <link rel="canonical" href="https://giskardlabs.io/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="Giskard Labs Notes" href="https://giskardlabs.io/atom.xml">
+  <meta property="og:site_name" content="Giskard Labs">
+  <meta property="og:title" content="Giskard Labs · Cem Alp Yapalak">
+  <meta property="og:description" content="Silicon-to-OS and GPU trust boundary engineering: embedded Linux, firmware boot chains, kernel/eBPF isolation, hardware attestation, and fleet integrity.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://giskardlabs.io/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Giskard Labs · Cem Alp Yapalak">
+  <meta name="twitter:description" content="Silicon-to-OS and GPU trust boundary engineering: embedded Linux, firmware boot chains, kernel/eBPF isolation, hardware attestation, and fleet integrity.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://giskardlabs.io/#website",
+        "url": "https://giskardlabs.io/",
+        "name": "Giskard Labs",
+        "description": "Independent systems and platform security research by Cem Alp Yapalak.",
+        "publisher": { "@id": "https://giskardlabs.io/#org" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://giskardlabs.io/#org",
+        "name": "Giskard Labs",
+        "url": "https://giskardlabs.io/",
+        "founder": { "@id": "https://giskardlabs.io/#person" },
+        "description": "Systems intelligence and platform security research focused on embedded Linux, kernel hardening, and GPU compute trust boundaries."
+      },
+      {
+        "@type": "Person",
+        "@id": "https://giskardlabs.io/#person",
+        "name": "Cem Alp Yapalak",
+        "url": "https://giskardlabs.io/",
+        "jobTitle": "Systems & Platform Security Engineer",
+        "homeLocation": {
+          "@type": "Place",
+          "name": "San Francisco Bay Area, CA"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/cemyapalak/",
+          "https://github.com/cemyapalak"
+        ],
+        "knowsAbout": [
+          "Embedded Linux",
+          "Yocto Project",
+          "Firmware Boot Chains",
+          "TF-A and OP-TEE",
+          "UEFI and U-Boot",
+          "OpenBMC and Redfish",
+          "IOMMU and DMA Security",
+          "Linux Kernel Hardening",
+          "Kernel Vulnerability Research",
+          "eBPF and LSM Runtime Isolation",
+          "seccomp and Container Device Interface (CDI)",
+          "Rust Security Tooling",
+          "Network Security",
+          "NVIDIA Jetson Orin and Thor",
+          "GPU Security",
+          "Hardware Attestation",
+          "TPM2 and Measured Boot",
+          "Confidential Computing (SEV-SNP, TDX, ARM CCA, NVIDIA CC)",
+          "nvtrust, NRAS, and SPDM",
+          "Secure Boot and dm-verity",
+          "Incident Forensics",
+          "Zero-Trust Architecture"
+        ]
+      }
+    ]
+  }
+  </script>
+  <script src="/theme-init.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="12" cy="12" r="3"/>
+            <circle cx="12" cy="12" r="8.5" stroke-dasharray="3.8 2.8"/>
+            <line x1="12" y1="2.5" x2="12" y2="5.5"/>
+            <line x1="12" y1="18.5" x2="12" y2="21.5"/>
+            <line x1="2.5" y1="12" x2="5.5" y2="12"/>
+            <line x1="18.5" y1="12" x2="21.5" y2="12"/>
+            <line x1="5.3" y1="5.3" x2="7.4" y2="7.4"/>
+            <line x1="16.6" y1="16.6" x2="18.7" y2="18.7"/>
+            <line x1="18.7" y1="5.3" x2="16.6" y2="7.4"/>
+            <line x1="7.4" y1="16.6" x2="5.3" y2="18.7"/>
+          </svg>
+        </span>
+        <span>giskardlabs.io</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#focus">focus</a>
+        <a href="#labs">labs</a>
+        <a href="#contact">contact</a>
+        <a href="/llms.txt">llms.txt</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">light</button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="name">
+        <div>
+          <p class="eyebrow">Giskard Labs · Systems Intelligence</p>
+          <h1 id="name">Cem Alp Yapalak</h1>
+          <p class="role">Systems &amp; Platform Security Engineer · Bay&nbsp;Area</p>
+          <div class="intro">
+            <p>
+              My first "laptop" was a keyboard taped inside a chocolate box. For the past fourteen years I have built and hardened Linux systems across an EAL4+ Common Criteria firewall and DDoS platform, NATO CCDCOE Locked Shields Blue Team defense, a 30,000+ user Zero-Trust PAM rollout, and production embedded Linux for physical AI compute. Outside work, I publish clean-room lab notes and verification tooling on firmware boot chains, kernel isolation, hardware attestation, and GPU security.
+            </p>
+          </div>
+        </div>
+
+        <aside class="stack-card" aria-label="Silicon-to-OS trust boundary stack">
+          <div class="stack-header">
+            <span>Trust Boundary Stack</span>
+            <span class="stack-badge">RoT -&gt; AI</span>
+          </div>
+          <ol class="stack-layers">
+            <li class="stack-layer">
+              <div class="layer-top">
+                <span class="layer-name">GPU &amp; Attestation</span>
+                <span class="layer-id">L3</span>
+              </div>
+              <p class="layer-meta">NVIDIA CC · nvtrust / NRAS · SPDM · SEV-SNP / TDX</p>
+            </li>
+            <li class="stack-layer">
+              <div class="layer-top">
+                <span class="layer-name">Runtime Isolation &amp; Fleet</span>
+                <span class="layer-id">L2</span>
+              </div>
+              <p class="layer-meta">eBPF / LSM / seccomp · CDI · Rust Tooling · Forensics</p>
+            </li>
+            <li class="stack-layer">
+              <div class="layer-top">
+                <span class="layer-name">Linux Kernel &amp; OS</span>
+                <span class="layer-id">L1</span>
+              </div>
+              <p class="layer-meta">KSPP · Driver Fuzzing · dm-verity · Read-Only Rootfs</p>
+            </li>
+            <li class="stack-layer">
+              <div class="layer-top">
+                <span class="layer-name">Silicon &amp; Firmware Chain</span>
+                <span class="layer-id">L0</span>
+              </div>
+              <p class="layer-meta">TPM2 / Measured Boot · TF-A / OP-TEE · UEFI / OpenBMC</p>
+            </li>
+          </ol>
+        </aside>
+      </section>
+
+      <section class="section" id="focus" aria-labelledby="focus-heading">
+        <div class="section-head">
+          <span class="section-index" aria-hidden="true">01</span>
+          <h2 id="focus-heading">Focus Areas</h2>
+        </div>
+
+        <div class="focus-grid">
+          <article class="focus-item">
+            <h3>Embedded Linux &amp; Firmware Boot Chains</h3>
+            <p>Custom Yocto BSPs, device trees, and bare-metal bring-up on NVIDIA Jetson Orin and Thor; studying edge boot chains (ROM, TF-A/OP-TEE, U-Boot/UEFI) alongside bare-metal data-center firmware (OpenBMC, Redfish, IOMMU/DMA).</p>
+          </article>
+
+          <article class="focus-item">
+            <h3>Kernel Hardening &amp; Runtime Isolation</h3>
+            <p>KSPP hardening, driver fuzzing, C reproducers, dm-verity, and read-only rootfs, paired with research in eBPF, LSM, seccomp, CDI, microVM boundaries, and Rust security tooling.</p>
+          </article>
+
+          <article class="focus-item">
+            <h3>Hardware Attestation &amp; GPU Security</h3>
+            <p>Independent lab research on TPM2, Measured Boot, Confidential Computing (SEV-SNP, TDX, ARM CCA, NVIDIA CC), SPDM, and remote attestation flows with nvtrust and NRAS.</p>
+          </article>
+
+          <article class="focus-item">
+            <h3>Network Security, Forensics &amp; Fleet Integrity</h3>
+            <p>Packet-level defense, Zero-Trust architecture, chain-of-custody forensic capture, A/B OTA resilience, and incident root-cause analysis across deployed fleets.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="labs" aria-labelledby="labs-heading">
+        <div class="section-head">
+          <span class="section-index" aria-hidden="true">02</span>
+          <h2 id="labs-heading">Labs &amp; Research Notes</h2>
+        </div>
+        <p class="section-lead">Original clean-room lab write-ups and open-source verification tools. Entries go live once experiments and code are reproducible.</p>
+
+        <ol class="notes-list">
+          <li class="note-row">
+            <div class="note-top">
+              <h3 class="note-title"><a href="/notes/epoch-0-time-travel/">Can an Embedded Linux System Time-Travel to 1970?</a></h3>
+              <span class="note-tag active">2026-12-06</span>
+            </div>
+            <p class="note-desc">Unix Epoch 0, systemd boot ordering, PTP hardware clocks, and why uncalibrated boot clocks break TLS, logs, and sensor timestamps.</p>
+          </li>
+
+          <li class="note-row">
+            <div class="note-top">
+              <h3 class="note-title">Defending GPU Clusters After NVIDIAScape (CVE-2025-23266)</h3>
+              <span class="note-tag">lab · next</span>
+            </div>
+            <p class="note-desc">Isolating the createContainer hook escape, enforcing CDI and eBPF/seccomp runtime boundaries, and shipping Kubernetes admission controls (gpu-admission-guard).</p>
+          </li>
+
+          <li class="note-row">
+            <div class="note-top">
+              <h3 class="note-title">Data Center vs. Edge GPU Trust Boundaries</h3>
+              <span class="note-tag">notes · queued</span>
+            </div>
+            <p class="note-desc">Comparing bare-metal data-center firmware and Confidential Computing (OpenBMC, Redfish, IOMMU/DMA, Hopper/Blackwell CC, SPDM) against edge Jetson chains (ROM, TF-A/OP-TEE, dm-verity, physical access).</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" id="contact" aria-labelledby="contact-heading">
+        <div class="section-head">
+          <span class="section-index" aria-hidden="true">03</span>
+          <h2 id="contact-heading">Contact &amp; Feeds</h2>
+        </div>
+
+        <dl class="contact-list">
+          <dt>linkedin</dt>
+          <dd>
+            <a href="https://www.linkedin.com/in/cemyapalak/" rel="me noopener noreferrer" target="_blank">linkedin.com/in/cemyapalak</a>
+          </dd>
+
+          <dt>github</dt>
+          <dd>
+            <a href="https://github.com/cemyapalak" rel="me noopener noreferrer" target="_blank">github.com/cemyapalak</a>
+          </dd>
+
+          <!-- X (Twitter) rel="me" slot: uncomment once handle is confirmed and mirror in JSON-LD sameAs + llms.txt
+          <dt>x / twitter</dt>
+          <dd>
+            <a href="https://x.com/HANDLE" rel="me noopener noreferrer" target="_blank">x.com/HANDLE</a>
+          </dd>
+          -->
+
+          <dt>machine</dt>
+          <dd>
+            <a href="/llms.txt">llms.txt</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href="/atom.xml">atom.xml</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href="/sitemap.xml">sitemap.xml</a>
+          </dd>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <blockquote class="quote">
+        <p>"The important thing is to keep them from harm. To protect them, and keep the larger peace."</p>
+        <footer>R. Giskard Reventlov · Foundation's Edge</footer>
+      </blockquote>
+      <div class="footer-meta">
+        <span>giskardlabs.io · Cem Alp Yapalak</span>
+        <span>static html/css · zero trackers · strict csp</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/site.js" defer></script>
+</body>
+</html>

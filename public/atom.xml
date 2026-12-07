@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Giskard Labs · Notes &amp; Labs</title>
+  <subtitle>Embedded Linux, kernel hardening, GPU security, and platform integrity notes by Cem Alp Yapalak.</subtitle>
+  <link href="https://giskardlabs.io/atom.xml" rel="self"/>
+  <link href="https://giskardlabs.io/"/>
+  <id>https://giskardlabs.io/</id>
+  <updated>2026-12-06T19:20:00Z</updated>
+  <author>
+    <name>Cem Alp Yapalak</name>
+    <uri>https://giskardlabs.io/</uri>
+  </author>
+  <entry>
+    <title>Can an Embedded Linux System Time-Travel to 1970?</title>
+    <link href="https://giskardlabs.io/notes/epoch-0-time-travel/"/>
+    <id>https://giskardlabs.io/notes/epoch-0-time-travel/</id>
+    <updated>2026-12-06T19:20:00Z</updated>
+    <summary>On bare-metal Linux machines without a synced hardware clock, boot ordering bugs can advertise Unix Epoch 0 over PTP, break TLS handshakes, corrupt sensor timelines, and split forensic logs across 56 years.</summary>
+  </entry>
+</feed>

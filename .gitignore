@@ -1,0 +1,8 @@
+# Never commit internal planning, strategy handoffs, OPSEC denylists, or private verification ledgers
+PROJECT_BRIEF.md
+MASTER_PLAN.md
+STRATEGY_HANDOFF.md
+VERIFICATION_PROTOCOL.md
+.opsec-denylist.txt
+verification/
+.DS_Store
