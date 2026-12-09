@@ -418,6 +418,12 @@ journalctl -b --no-pager | head -n 30</code></pre>
 
           <div class="callout">
             <p>
+              <strong>Safety Boundary Note:</strong> On physical AI systems, time synchronization is a safety boundary, not an observability detail. A sudden multi-decade clock jump can silently drop perception frames, trip false watchdog resets, or invalidate cryptographic attestation right when deterministic recovery matters most.
+            </p>
+          </div>
+
+          <div class="callout">
+            <p>
               <strong>Takeaway:</strong> Time is part of your trust boundary. On embedded Linux, an unsynced hardware clock breaks cryptographic verification, poisons downstream PTP slaves, and erases forensic chronology right when you need it most.
             </p>
           </div>
@@ -437,7 +443,7 @@ journalctl -b --no-pager | head -n 30</code></pre>
       </blockquote>
       <div class="footer-meta">
         <span>giskardlabs.io · Cem Alp Yapalak</span>
-        <span>static html/css · zero trackers · strict csp</span>
+        <span>static html/css · zero cookies · strict csp</span>
       </div>
     </footer>
   </div>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Giskard Labs · Cem Alp Yapalak · Systems &amp; Platform Security</title>
-  <meta name="description" content="Giskard Labs by Cem Alp Yapalak. Clean-room engineering notes on embedded Linux, firmware boot chains, kernel and runtime isolation, hardware attestation, and GPU security.">
+  <meta name="description" content="Giskard Labs by Cem Alp Yapalak. Hardware-rooted trust for AI compute and physical systems: clean-room engineering notes on firmware boot chains, Linux kernel hardening, hardware attestation, and GPU security.">
   <meta name="author" content="Cem Alp Yapalak">
   <link rel="canonical" href="https://giskardlabs.io/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -49,11 +49,14 @@
           "name": "San Francisco Bay Area, CA"
         },
         "sameAs": [
-          "https://www.linkedin.com/in/cemyapalak/"
+          "https://www.linkedin.com/in/cemyapalak/",
+          "https://x.com/cemyapalak"
         ],
         "knowsAbout": [
+          "Hardware-Rooted Trust",
           "Embedded Linux",
           "Yocto Project",
+          "EU Cyber Resilience Act (CRA)",
           "Firmware Boot Chains",
           "TF-A and OP-TEE",
           "UEFI and U-Boot",
@@ -70,7 +73,12 @@
           "Hardware Attestation",
           "TPM2 and Measured Boot",
           "Confidential Computing (SEV-SNP, TDX, ARM CCA, NVIDIA CC)",
-          "nvtrust, NRAS, and SPDM",
+          "SPDM (libspdm)",
+          "PCI/TSM (TDISP and IDE)",
+          "OCP Caliptra 2.0",
+          "MIPI CSE v2.0",
+          "nvtrust and NRAS",
+          "Hardware Fault Injection and Bus Analysis",
           "Secure Boot and dm-verity",
           "Incident Forensics",
           "Zero-Trust Architecture"
@@ -116,12 +124,12 @@
     <main id="main">
       <section class="hero" aria-labelledby="name">
         <div>
-          <p class="eyebrow">Giskard Labs · Systems Intelligence</p>
+          <p class="eyebrow">Giskard Labs · Hardware-Rooted Trust</p>
           <h1 id="name">Cem Alp Yapalak</h1>
           <p class="role">Systems &amp; Platform Security Engineer · Bay&nbsp;Area</p>
           <div class="intro">
             <p>
-              My first "laptop" was a keyboard taped inside a chocolate box. For the past fourteen years I have built and hardened Linux systems across an EAL4+ Common Criteria firewall and DDoS platform, NATO CCDCOE Locked Shields Blue Team defense, a 30,000+ user Zero-Trust PAM rollout, and production embedded Linux for physical AI compute. Outside work, I publish clean-room technical notes on firmware boot chains, kernel isolation, hardware attestation, and GPU security.
+              My first "laptop" was a keyboard taped inside a chocolate box. For fourteen years I have built and hardened Linux systems across an EAL4+ Common Criteria firewall and DDoS platform, NATO CCDCOE Locked Shields Blue Team defense, a 30,000+ user Zero-Trust PAM rollout, and production embedded Linux for physical AI compute. AI is moving onto real hardware; outside work I publish clean-room technical notes on the layer below the models: firmware boot chains, hardened kernels, hardware attestation, and GPU systems.
             </p>
           </div>
         </div>
@@ -211,10 +219,18 @@
 
           <li class="note-row">
             <div class="note-top">
-              <h3 class="note-title">Defending GPU Clusters After NVIDIAScape (CVE-2025-23266)</h3>
+              <h3 class="note-title">Hardened Embedded Linux for EU CRA (Dec 2027): Yocto, dm-verity, RAUC &amp; SPDX</h3>
               <span class="note-tag">lab · next</span>
             </div>
-            <p class="note-desc">Isolating the createContainer hook escape, enforcing CDI and eBPF/seccomp runtime boundaries, and building Kubernetes admission controls.</p>
+            <p class="note-desc">Reproducible Yocto builds, cryptographic rootfs integrity, A/B OTA rollback, and automated SPDX/OpenVEX vulnerability tracking.</p>
+          </li>
+
+          <li class="note-row">
+            <div class="note-top">
+              <h3 class="note-title">Sniffing Unencrypted LUKS Keys Off a Discrete SPI TPM 2.0 Bus</h3>
+              <span class="note-tag">lab · queued</span>
+            </div>
+            <p class="note-desc">Logic-analyzer capture on a clean-room embedded Linux bench, showing plaintext SPI TPM key release and closing the gap with session encryption.</p>
           </li>
 
           <li class="note-row">
@@ -222,7 +238,7 @@
               <h3 class="note-title">Data Center vs. Edge GPU Trust Boundaries</h3>
               <span class="note-tag">notes · queued</span>
             </div>
-            <p class="note-desc">Comparing bare-metal data-center firmware and Confidential Computing (OpenBMC, Redfish, IOMMU/DMA, Hopper/Blackwell CC, SPDM) against edge Jetson chains (ROM, TF-A/OP-TEE, dm-verity, physical access).</p>
+            <p class="note-desc">Comparing bare-metal data-center firmware and Confidential Computing (OpenBMC, Redfish, PCI/TSM, SPDM, nvtrust) against edge Jetson chains (ROM, TF-A/OP-TEE, dm-verity, physical access).</p>
           </li>
         </ol>
       </section>
@@ -239,12 +255,10 @@
             <a href="https://www.linkedin.com/in/cemyapalak/" rel="me noopener noreferrer" target="_blank">linkedin.com/in/cemyapalak</a>
           </dd>
 
-          <!-- X (Twitter) rel="me" slot: uncomment once handle is confirmed and mirror in JSON-LD sameAs + llms.txt
-          <dt>x / twitter</dt>
+          <dt>x</dt>
           <dd>
-            <a href="https://x.com/HANDLE" rel="me noopener noreferrer" target="_blank">x.com/HANDLE</a>
+            <a href="https://x.com/cemyapalak" rel="me noopener noreferrer" target="_blank">x.com/cemyapalak</a>
           </dd>
-          -->
 
           <dt>machine</dt>
           <dd>
@@ -265,7 +279,7 @@
       </blockquote>
       <div class="footer-meta">
         <span>giskardlabs.io · Cem Alp Yapalak</span>
-        <span>static html/css · zero trackers · strict csp</span>
+        <span>static html/css · zero cookies · strict csp</span>
       </div>
     </footer>
   </div>

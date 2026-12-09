@@ -63,6 +63,10 @@ CLOCK_MONOTONIC:  0s ------------/---------> continuous (+1s/tick, never steps)
 3. **Clamp the boot floor and log monotonic offsets:** PID 1 (`systemd` `clock_apply_epoch()`) clamps `CLOCK_REALTIME` to `TIME_EPOCH` (`SOURCE_DATE_EPOCH` / `/usr/lib/clock-epoch`), though `SOURCE_DATE_EPOCH=0` breaks that floor and PID 1 never initializes an independent NIC PHC. Flag unsynced clocks as degraded in health telemetry and log monotonic uptime alongside wall time in early-boot forensic records.
 4. **Verify on full cold power-cycles:** Warm reboots mask uninitialized PHCs. Test with main power pulled and verify `timedatectl status`, `phc_ctl /dev/ptp0 get`, `printf "GET CURRENT_DATA_SET\nGET TIME_STATUS_NP\n" | pmc -u -b 0`, `systemd-analyze critical-chain ptp4l.service`, and `journalctl -b`.
 
+## Safety Boundary Note
+
+On physical AI systems, time synchronization is a safety boundary, not an observability detail. A sudden multi-decade clock jump can silently drop perception frames, trip false watchdog resets, or invalidate cryptographic attestation right when deterministic recovery matters most.
+
 ## Takeaway
 
 Time is part of your trust boundary. On embedded Linux, an unsynced hardware clock breaks cryptographic verification, poisons downstream PTP slaves, and erases forensic chronology right when you need it most.
