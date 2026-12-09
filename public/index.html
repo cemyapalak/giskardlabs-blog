@@ -3,20 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Giskard Labs · Cem Alp Yapalak · Systems &amp; Platform Security</title>
-  <meta name="description" content="Giskard Labs by Cem Alp Yapalak. Hardware-rooted trust for AI compute and physical systems: clean-room engineering notes on firmware boot chains, Linux kernel hardening, hardware attestation, and GPU security.">
+  <title>Cem Alp Yapalak · giskardlabs.io · Hardware-Rooted Trust</title>
+  <meta name="description" content="Personal engineering notes by Cem Alp Yapalak. Hardware-rooted trust for AI compute and physical systems: firmware boot chains, hardened Linux kernels, and GPU security.">
   <meta name="author" content="Cem Alp Yapalak">
   <link rel="canonical" href="https://giskardlabs.io/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="alternate" type="application/atom+xml" title="Giskard Labs Notes" href="https://giskardlabs.io/atom.xml">
-  <meta property="og:site_name" content="Giskard Labs">
-  <meta property="og:title" content="Giskard Labs · Cem Alp Yapalak">
-  <meta property="og:description" content="Silicon-to-OS and GPU trust boundary engineering: embedded Linux, firmware boot chains, kernel/eBPF isolation, hardware attestation, and fleet integrity.">
+  <meta property="og:site_name" content="Cem Alp Yapalak · giskardlabs.io">
+  <meta property="og:title" content="Cem Alp Yapalak · Hardware-Rooted Trust">
+  <meta property="og:description" content="AI is moving onto real hardware. I secure the layer below the models: firmware boot chains, hardened Linux kernels, and GPU systems.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://giskardlabs.io/">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Giskard Labs · Cem Alp Yapalak">
-  <meta name="twitter:description" content="Silicon-to-OS and GPU trust boundary engineering: embedded Linux, firmware boot chains, kernel/eBPF isolation, hardware attestation, and fleet integrity.">
+  <meta property="og:image" content="https://giskardlabs.io/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cem Alp Yapalak · giskardlabs.io · Hardware-Rooted Trust">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cem Alp Yapalak · Hardware-Rooted Trust">
+  <meta name="twitter:description" content="AI is moving onto real hardware. I secure the layer below the models: firmware boot chains, hardened Linux kernels, and GPU systems.">
+  <meta name="twitter:image" content="https://giskardlabs.io/og-card.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -109,12 +114,15 @@
     <main id="main">
       <section class="hero" aria-labelledby="name">
         <div>
-          <p class="eyebrow">Giskard Labs · Hardware-Rooted Trust</p>
+          <p class="eyebrow">Hardware-Rooted Trust · Personal Engineering Notes</p>
           <h1 id="name">Cem Alp Yapalak</h1>
           <p class="role">Systems &amp; Platform Security Engineer · Bay&nbsp;Area</p>
           <div class="intro">
-            <p>
-              My first "laptop" was a keyboard taped inside a chocolate box. For fourteen years I have built and hardened Linux systems across an EAL4+ Common Criteria firewall and DDoS platform, NATO CCDCOE Locked Shields Blue Team defense, a 30,000+ user Zero-Trust PAM rollout, and production embedded Linux for physical AI compute. AI is moving onto real hardware; outside work I publish clean-room technical notes on the layer below the models: firmware boot chains, hardened kernels, hardware attestation, and GPU systems.
+            <p class="thesis">
+              AI is moving onto real hardware. I secure the layer below the models: firmware boot chains, hardened Linux kernels, and GPU systems.
+            </p>
+            <p class="bio">
+              My first "laptop" was a keyboard taped inside a chocolate box. For fourteen years I have built and hardened Linux systems across an EAL4+ Common Criteria firewall and DDoS platform, NATO CCDCOE Locked Shields Blue Team defense, a 30,000+ user Zero-Trust PAM rollout, and production embedded Linux for physical AI compute. Full career timeline on <a href="https://www.linkedin.com/in/cemyapalak/" rel="me noopener noreferrer" target="_blank">LinkedIn</a>.
             </p>
           </div>
         </div>
@@ -201,31 +209,11 @@
             </div>
             <p class="note-desc">Unix Epoch 0, systemd boot ordering, PTP hardware clocks, and why uncalibrated boot clocks break TLS, logs, and sensor timestamps.</p>
           </li>
-
-          <li class="note-row">
-            <div class="note-top">
-              <h3 class="note-title">Hardened Embedded Linux for EU CRA (Dec 2027): Yocto, dm-verity, RAUC &amp; SPDX</h3>
-              <span class="note-tag">lab · next</span>
-            </div>
-            <p class="note-desc">Reproducible Yocto builds, cryptographic rootfs integrity, A/B OTA rollback, and automated SPDX/OpenVEX vulnerability tracking.</p>
-          </li>
-
-          <li class="note-row">
-            <div class="note-top">
-              <h3 class="note-title">Sniffing Unencrypted LUKS Keys Off a Discrete SPI TPM 2.0 Bus</h3>
-              <span class="note-tag">lab · queued</span>
-            </div>
-            <p class="note-desc">Logic-analyzer capture on a clean-room embedded Linux bench, showing plaintext SPI TPM key release and closing the gap with session encryption.</p>
-          </li>
-
-          <li class="note-row">
-            <div class="note-top">
-              <h3 class="note-title">Breaking and Hardening a Boot Check via Crowbar Voltage Glitching</h3>
-              <span class="note-tag">lab · queued</span>
-            </div>
-            <p class="note-desc">Bench fault-injection experiment bypassing a naive C boot check, paired with hardened C countermeasures and measured glitch-success benchmarks.</p>
-          </li>
         </ol>
+
+        <p class="queue-note">
+          <strong>In progress (published once code &amp; measurements are reproducible):</strong> EU CRA hardened Yocto (dm-verity, RAUC, SPDX), SPI TPM 2.0 bus capture, and crowbar voltage glitching countermeasures.
+        </p>
       </section>
 
       <section class="section" id="contact" aria-labelledby="contact-heading">
@@ -252,6 +240,8 @@
             <a href="/atom.xml">atom.xml</a>
             <span class="sep" aria-hidden="true">·</span>
             <a href="/sitemap.xml">sitemap.xml</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href="/.well-known/security.txt">security.txt</a>
           </dd>
         </dl>
       </section>
