@@ -56,32 +56,17 @@
           "Hardware-Rooted Trust",
           "Embedded Linux",
           "Yocto Project",
-          "EU Cyber Resilience Act (CRA)",
-          "Firmware Boot Chains",
-          "TF-A and OP-TEE",
-          "UEFI and U-Boot",
-          "OpenBMC and Redfish",
-          "IOMMU and DMA Security",
           "Linux Kernel Hardening",
           "Kernel Vulnerability Research",
-          "eBPF and LSM Runtime Isolation",
-          "seccomp and Container Device Interface (CDI)",
-          "Rust Security Tooling",
-          "Network Security",
           "NVIDIA Jetson Orin and Thor",
-          "GPU Security",
-          "Hardware Attestation",
-          "TPM2 and Measured Boot",
-          "Confidential Computing (SEV-SNP, TDX, ARM CCA, NVIDIA CC)",
-          "SPDM (libspdm)",
-          "PCI/TSM (TDISP and IDE)",
-          "OCP Caliptra 2.0",
-          "MIPI CSE v2.0",
-          "nvtrust and NRAS",
-          "Hardware Fault Injection and Bus Analysis",
           "Secure Boot and dm-verity",
+          "A/B OTA and RAUC",
+          "Network Security",
+          "Zero-Trust Architecture",
           "Incident Forensics",
-          "Zero-Trust Architecture"
+          "GPU Security",
+          "Hardware Attestation and TPM2",
+          "EU Cyber Resilience Act (CRA)"
         ]
       }
     ]
@@ -142,17 +127,17 @@
           <ol class="stack-layers">
             <li class="stack-layer">
               <div class="layer-top">
-                <span class="layer-name">GPU &amp; Attestation</span>
+                <span class="layer-name">GPU &amp; AI Compute</span>
                 <span class="layer-id">L3</span>
               </div>
-              <p class="layer-meta">NVIDIA CC · nvtrust / NRAS · SPDM · SEV-SNP / TDX</p>
+              <p class="layer-meta">Confidential Computing · Attestation · Container Isolation</p>
             </li>
             <li class="stack-layer">
               <div class="layer-top">
-                <span class="layer-name">Runtime Isolation &amp; Fleet</span>
+                <span class="layer-name">Runtime &amp; Fleet</span>
                 <span class="layer-id">L2</span>
               </div>
-              <p class="layer-meta">eBPF / LSM / seccomp · CDI · Rust Tooling · Forensics</p>
+              <p class="layer-meta">Incident Forensics · A/B OTA (RAUC) · Containment</p>
             </li>
             <li class="stack-layer">
               <div class="layer-top">
@@ -163,10 +148,10 @@
             </li>
             <li class="stack-layer">
               <div class="layer-top">
-                <span class="layer-name">Silicon &amp; Firmware Chain</span>
+                <span class="layer-name">Silicon &amp; Boot Chain</span>
                 <span class="layer-id">L0</span>
               </div>
-              <p class="layer-meta">TPM2 / Measured Boot · TF-A / OP-TEE · UEFI / OpenBMC</p>
+              <p class="layer-meta">Secure Boot · TPM2 · Yocto BSP · Jetson Orin / Thor</p>
             </li>
           </ol>
         </aside>
@@ -180,23 +165,23 @@
 
         <div class="focus-grid">
           <article class="focus-item">
-            <h3>Embedded Linux &amp; Firmware Boot Chains</h3>
-            <p>Custom Yocto BSPs, device trees, and bare-metal bring-up on NVIDIA Jetson Orin and Thor; studying edge boot chains (ROM, TF-A/OP-TEE, U-Boot/UEFI) alongside bare-metal data-center firmware (OpenBMC, Redfish, IOMMU/DMA).</p>
+            <h3>Embedded Linux &amp; Hardware Bring-Up</h3>
+            <p>Custom Yocto BSPs, device trees, bare-metal bring-up, and reproducible OS builds on NVIDIA Jetson Orin and Thor, including EU CRA lifecycle readiness.</p>
           </article>
 
           <article class="focus-item">
-            <h3>Kernel Hardening &amp; Runtime Isolation</h3>
-            <p>KSPP hardening, driver fuzzing, C reproducers, dm-verity, and read-only rootfs, paired with research in eBPF, LSM, seccomp, CDI, microVM boundaries, and Rust security tooling.</p>
+            <h3>Linux Kernel Hardening &amp; Vulnerability Research</h3>
+            <p>KSPP hardening, kernel driver fuzzing, C reproducers, secure boot chains, dm-verity, read-only root filesystems, and container isolation.</p>
           </article>
 
           <article class="focus-item">
             <h3>Hardware Attestation &amp; GPU Security</h3>
-            <p>Independent lab research on TPM2, Measured Boot, Confidential Computing (SEV-SNP, TDX, ARM CCA, NVIDIA CC), SPDM, and remote attestation flows with nvtrust and NRAS.</p>
+            <p>Independent lab research on TPM2, Measured Boot, hardware bus analysis, Confidential Computing, and GPU trust boundaries.</p>
           </article>
 
           <article class="focus-item">
             <h3>Network Security, Forensics &amp; Fleet Integrity</h3>
-            <p>Packet-level defense, Zero-Trust architecture, chain-of-custody forensic capture, A/B OTA resilience, and incident root-cause analysis across deployed fleets.</p>
+            <p>Packet-level firewall and DDoS defense, Zero-Trust architecture, chain-of-custody forensic capture, A/B OTA resilience, and incident root-cause analysis.</p>
           </article>
         </div>
       </section>
@@ -235,10 +220,10 @@
 
           <li class="note-row">
             <div class="note-top">
-              <h3 class="note-title">Data Center vs. Edge GPU Trust Boundaries</h3>
-              <span class="note-tag">notes · queued</span>
+              <h3 class="note-title">Breaking and Hardening a Boot Check via Crowbar Voltage Glitching</h3>
+              <span class="note-tag">lab · queued</span>
             </div>
-            <p class="note-desc">Comparing bare-metal data-center firmware and Confidential Computing (OpenBMC, Redfish, PCI/TSM, SPDM, nvtrust) against edge Jetson chains (ROM, TF-A/OP-TEE, dm-verity, physical access).</p>
+            <p class="note-desc">Bench fault-injection experiment bypassing a naive C boot check, paired with hardened C countermeasures and measured glitch-success benchmarks.</p>
           </li>
         </ol>
       </section>

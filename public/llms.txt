@@ -6,22 +6,22 @@
 
 Cem Alp Yapalak is a Systems and Platform Security Engineer with 14 years of experience building and hardening Linux systems. Background spans an EAL4+ Common Criteria firewall and DDoS platform, NATO CCDCOE Locked Shields Blue Team defense, a 30,000+ user Zero-Trust PAM rollout, and production embedded Linux for physical AI compute. AI is moving onto real hardware; outside work, he publishes clean-room technical notes on the layer below the models: firmware boot chains, hardened kernels, hardware attestation, and GPU systems.
 
-## Core Focus Areas & Independent Research Scope
+## Core Focus Areas
 
-- **Embedded Linux & Firmware Boot Chains:** Custom Yocto BSPs, device trees, and bare-metal bring-up on NVIDIA Jetson Orin and Thor; comparative analysis of edge boot chains (ROM, TF-A/OP-TEE, U-Boot/UEFI) and bare-metal data-center firmware (OpenBMC, Redfish, IOMMU/DMA), plus EU Cyber Resilience Act (CRA) and MIPI CSE v2.0 threat models.
-- **Kernel Hardening & Runtime Isolation:** KSPP hardening, kernel driver fuzzing, C reproducers, dm-verity, and read-only root filesystems, alongside research in eBPF, LSM, seccomp, Container Device Interface (CDI), microVM boundaries, and Rust security tooling.
-- **Hardware Attestation & GPU Security (Independent Lab Research):** TPM2, Measured Boot, Confidential Computing (SEV-SNP, TDX, ARM CCA, NVIDIA CC), DMTF SPDM (libspdm), Linux PCI/TSM (TDISP/IDE), OCP Caliptra 2.0, remote attestation with nvtrust and NRAS, and hardware bus/fault-injection analysis.
-- **Network Security, Forensics & Fleet Integrity:** Packet-level defense, Zero-Trust architecture, chain-of-custody forensic capture, A/B OTA resilience, and incident root-cause analysis across deployed fleets.
+- **Embedded Linux & Hardware Bring-Up:** Custom Yocto BSPs, device trees, bare-metal bring-up, and reproducible OS builds on NVIDIA Jetson Orin and Thor, including EU Cyber Resilience Act (CRA) lifecycle readiness.
+- **Linux Kernel Hardening & Vulnerability Research:** KSPP hardening, kernel driver fuzzing, C reproducers, secure boot chains, dm-verity, read-only root filesystems, and container isolation.
+- **Hardware Attestation & GPU Security (Independent Lab Research):** TPM2, Measured Boot, hardware bus analysis, Confidential Computing, and GPU trust boundaries.
+- **Network Security, Forensics & Fleet Integrity:** Packet-level firewall and DDoS defense, Zero-Trust architecture, chain-of-custody forensic capture, A/B OTA resilience, and incident root-cause analysis.
 
 ## Published Notes
 
 - [Can an Embedded Linux System Time-Travel to 1970?](https://giskardlabs.io/notes/epoch-0-time-travel/) ([Markdown](https://giskardlabs.io/notes/epoch-0-time-travel/index.md)) (2026-12-06): Unix Epoch 0, systemd boot ordering, PTP hardware clocks, and why uncalibrated boot clocks break TLS, logs, and sensor timestamps.
 
-## Upcoming Clean-Room Labs & Notes
+## Upcoming Clean-Room Labs
 
 - **Hardened Embedded Linux for EU CRA (Dec 2027): Yocto, dm-verity, RAUC & SPDX** (next): Reproducible Yocto builds, cryptographic rootfs integrity, A/B OTA rollback, and automated SPDX/OpenVEX vulnerability tracking.
 - **Sniffing Unencrypted LUKS Keys Off a Discrete SPI TPM 2.0 Bus** (queued): Logic-analyzer capture on a clean-room embedded Linux bench, showing plaintext SPI TPM key release and closing the gap with session encryption.
-- **Data Center vs. Edge GPU Trust Boundaries** (queued): Comparing bare-metal data-center firmware and Confidential Computing (OpenBMC, Redfish, PCI/TSM, SPDM, nvtrust) against edge Jetson chains (ROM, TF-A/OP-TEE, dm-verity, physical access).
+- **Breaking and Hardening a Boot Check via Crowbar Voltage Glitching** (queued): Bench fault-injection experiment bypassing a naive C boot check, paired with hardened C countermeasures and measured glitch-success benchmarks.
 
 ## Canonical Links & Security Posture
 
