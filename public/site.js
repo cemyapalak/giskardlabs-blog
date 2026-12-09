@@ -10,7 +10,9 @@
 
   function syncThemeLabel() {
     if (!themeBtn) return;
-    themeBtn.textContent = activeTheme() === 'dark' ? 'light' : 'dark';
+    var isLight = activeTheme() === 'light';
+    themeBtn.textContent = isLight ? 'dark' : 'light';
+    themeBtn.setAttribute('aria-pressed', String(isLight));
   }
 
   syncThemeLabel();

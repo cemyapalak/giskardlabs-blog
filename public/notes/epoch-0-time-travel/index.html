@@ -86,7 +86,7 @@
         <a href="/#labs">labs</a>
         <a href="/#contact">contact</a>
         <a href="/llms.txt">llms.txt</a>
-        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">light</button>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">light</button>
       </nav>
     </header>
 
@@ -138,38 +138,37 @@
 
           <div class="diagram-box" role="img" aria-label="Comparison of ungated cold boot advertising Epoch 0 versus gated boot ordering">
             <svg viewBox="0 0 720 205" xmlns="http://www.w3.org/2000/svg">
-              <rect x="0" y="0" width="720" height="205" rx="4" fill="transparent"/>
               <!-- Row 1: Broken race -->
-              <text x="12" y="22" fill="#939ead" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">BROKEN BOOT ORDER (UNGATED RACE)</text>
-              <rect x="12" y="34" width="145" height="44" rx="4" fill="#151b23" stroke="#2e3a4a"/>
-              <text x="24" y="53" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="11">T+0s Cold Boot</text>
-              <text x="24" y="69" fill="#939ead" font-family="ui-monospace, monospace" font-size="10">PHC = 1970-01-01</text>
+              <text x="12" y="22" class="svg-heading">BROKEN BOOT ORDER (UNGATED RACE)</text>
+              <rect x="12" y="34" width="145" height="44" rx="4" class="svg-card"/>
+              <text x="24" y="53" class="svg-title">T+0s Cold Boot</text>
+              <text x="24" y="69" class="svg-sub">PHC = 1970-01-01</text>
 
-              <line x1="157" y1="56" x2="188" y2="56" stroke="#2e3a4a" stroke-width="1.5"/>
-              <rect x="188" y="34" width="210" height="44" rx="4" fill="#151b23" stroke="#d97757"/>
-              <text x="200" y="53" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="11">T+2s ptp4l Starts Early</text>
-              <text x="200" y="69" fill="#d97757" font-family="ui-monospace, monospace" font-size="10">Slaves lock to Epoch 0</text>
+              <line x1="157" y1="56" x2="188" y2="56" class="svg-line"/>
+              <rect x="188" y="34" width="210" height="44" rx="4" class="svg-card-warn"/>
+              <text x="200" y="53" class="svg-title">T+2s ptp4l Starts Early</text>
+              <text x="200" y="69" class="svg-sub-warn">Slaves lock to Epoch 0</text>
 
-              <line x1="398" y1="56" x2="429" y2="56" stroke="#d97757" stroke-width="1.5"/>
-              <rect x="429" y="34" width="279" height="44" rx="4" fill="#151b23" stroke="#d97757"/>
-              <text x="441" y="53" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="11">T+18s phc2sys Snaps Clock</text>
-              <text x="441" y="69" fill="#d97757" font-family="ui-monospace, monospace" font-size="10">+56 yr jump -> TLS, logs, fusion break</text>
+              <line x1="398" y1="56" x2="429" y2="56" class="svg-line-warn"/>
+              <rect x="429" y="34" width="279" height="44" rx="4" class="svg-card-warn"/>
+              <text x="441" y="53" class="svg-title">T+18s phc2sys Snaps Clock</text>
+              <text x="441" y="69" class="svg-sub-warn">+56 yr jump -&gt; TLS, logs, fusion break</text>
 
               <!-- Row 2: Gated fix -->
-              <text x="12" y="118" fill="#00d4aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">GATED BOOT ORDER (SAFE)</text>
-              <rect x="12" y="130" width="195" height="48" rx="4" fill="#151b23" stroke="#1e2631"/>
-              <text x="24" y="150" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="11">1. Clock Floor + Sync</text>
-              <text x="24" y="166" fill="#939ead" font-family="ui-monospace, monospace" font-size="10">time-sync.target verified</text>
+              <text x="12" y="118" class="svg-heading-accent">GATED BOOT ORDER (SAFE)</text>
+              <rect x="12" y="130" width="195" height="48" rx="4" class="svg-card"/>
+              <text x="24" y="150" class="svg-title">1. Clock Floor + Sync</text>
+              <text x="24" y="166" class="svg-sub">time-sync.target verified</text>
 
-              <line x1="207" y1="154" x2="238" y2="154" stroke="#00d4aa" stroke-width="1.5"/>
-              <rect x="238" y="130" width="215" height="48" rx="4" fill="#151b23" stroke="#00d4aa"/>
-              <text x="250" y="150" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="11">2. Align PHC (phc2sys)</text>
-              <text x="250" y="166" fill="#00d4aa" font-family="ui-monospace, monospace" font-size="10">Step once before GM advert</text>
+              <line x1="207" y1="154" x2="238" y2="154" class="svg-line-accent"/>
+              <rect x="238" y="130" width="215" height="48" rx="4" class="svg-card-accent"/>
+              <text x="250" y="150" class="svg-title">2. Align PHC (phc2sys)</text>
+              <text x="250" y="166" class="svg-sub-accent">Step once before GM advert</text>
 
-              <line x1="453" y1="154" x2="484" y2="154" stroke="#00d4aa" stroke-width="1.5"/>
-              <rect x="484" y="130" width="224" height="48" rx="4" fill="#151b23" stroke="#00d4aa"/>
-              <text x="496" y="150" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="11">3. Start ptp4l + Apps</text>
-              <text x="496" y="166" fill="#939ead" font-family="ui-monospace, monospace" font-size="10">Slew only during runtime</text>
+              <line x1="453" y1="154" x2="484" y2="154" class="svg-line-accent"/>
+              <rect x="484" y="130" width="224" height="48" rx="4" class="svg-card-accent"/>
+              <text x="496" y="150" class="svg-title">3. Start ptp4l + Apps</text>
+              <text x="496" y="166" class="svg-sub">Slew only during runtime</text>
             </svg>
             <p class="diagram-caption">Figure 1. Cold-boot PTP advertisement race versus gated PHC initialization.</p>
           </div>
@@ -230,9 +229,9 @@ int main(void) {
             Step the VM clock while that loop runs (<code>date -s "1970-01-01 00:00:00"</code> then restore it). <code>rt</code> leaps across 56 years (~1.79 billion seconds in a single tick); <code>mono</code> advances cleanly by ~1.000s every iteration:
           </p>
 
-<pre><code class="language-text">rt=12.104821011          mono=14.002114502   # cold boot before sync (1970-01-01)
+<pre><code class="language-text">rt=12.104821011          mono=14.002114502  # cold boot (1970)
 rt=13.105004289          mono=15.002297780
-rt=1796515214.105192440  mono=16.002485931   # +1,796,515,201s wall jump; +1.000s mono</code></pre>
+rt=1796515214.105192440  mono=16.002485931  # +56 yr rt; +1s mono</code></pre>
 
           <p>
             Any timeout, watchdog, or rate limiter that computes <code>now - start</code> against <code>CLOCK_REALTIME</code> is a bug waiting for a dead coin cell.
@@ -240,74 +239,72 @@ rt=1796515214.105192440  mono=16.002485931   # +1,796,515,201s wall jump; +1.000
 
           <div class="diagram-box" role="img" aria-label="Linux clock domain propagation from NTP/GPS to PTP slaves alongside CLOCK_REALTIME step jump versus continuous CLOCK_MONOTONIC plot">
             <svg viewBox="0 0 720 228" xmlns="http://www.w3.org/2000/svg">
-              <rect x="0" y="0" width="720" height="228" rx="4" fill="transparent"/>
-
               <!-- Left Panel: Clock Domain Propagation -->
-              <rect x="8" y="8" width="340" height="212" rx="5" fill="#151b23" stroke="#1e2631"/>
-              <text x="22" y="29" fill="#939ead" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">CLOCK DOMAIN PROPAGATION (GM NODE)</text>
+              <rect x="8" y="8" width="340" height="212" rx="5" class="svg-panel"/>
+              <text x="22" y="29" class="svg-heading">CLOCK DOMAIN PROPAGATION (GM NODE)</text>
 
-              <rect x="24" y="42" width="122" height="30" rx="4" fill="#0f141a" stroke="#2e3a4a"/>
-              <text x="85" y="61" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="10.5">NTP / GPS / RTC</text>
+              <rect x="24" y="42" width="122" height="30" rx="4" class="svg-card"/>
+              <text x="85" y="61" text-anchor="middle" class="svg-title">NTP / GPS / RTC</text>
 
-              <line x1="146" y1="57" x2="178" y2="57" stroke="#00d4aa" stroke-width="1.4"/>
-              <polygon points="178,53 185,57 178,61" fill="#00d4aa"/>
+              <line x1="146" y1="57" x2="178" y2="57" class="svg-line-accent"/>
+              <polygon points="178,53 185,57 178,61" class="svg-fill-accent"/>
 
-              <rect x="186" y="42" width="144" height="30" rx="4" fill="#0f141a" stroke="#00d4aa"/>
-              <text x="258" y="61" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="10.5">CLOCK_REALTIME</text>
+              <rect x="186" y="42" width="144" height="30" rx="4" class="svg-card-accent"/>
+              <text x="258" y="61" text-anchor="middle" class="svg-title">CLOCK_REALTIME</text>
 
-              <line x1="258" y1="72" x2="258" y2="96" stroke="#00d4aa" stroke-width="1.4"/>
-              <polygon points="254,95 258,102 262,95" fill="#00d4aa"/>
-              <text x="266" y="91" fill="#00d4aa" font-family="ui-monospace, monospace" font-size="9">phc2sys (TAI)</text>
+              <line x1="258" y1="72" x2="258" y2="96" class="svg-line-accent"/>
+              <polygon points="254,95 258,102 262,95" class="svg-fill-accent"/>
+              <text x="266" y="91" class="svg-sub-accent">phc2sys (TAI)</text>
 
-              <rect x="186" y="103" width="144" height="32" rx="4" fill="#0f141a" stroke="#d97757"/>
-              <text x="258" y="123" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="10.5">/dev/ptp0 (PHC)</text>
+              <rect x="186" y="103" width="144" height="32" rx="4" class="svg-card-warn"/>
+              <text x="258" y="123" text-anchor="middle" class="svg-title">/dev/ptp0 (PHC)</text>
 
-              <rect x="24" y="103" width="122" height="32" rx="4" fill="#0f141a" stroke="#2e3a4a"/>
-              <text x="85" y="123" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="10.5">ptp4l (GM)</text>
+              <rect x="24" y="103" width="122" height="32" rx="4" class="svg-card"/>
+              <text x="85" y="123" text-anchor="middle" class="svg-title">ptp4l (GM)</text>
 
-              <line x1="186" y1="119" x2="154" y2="119" stroke="#d97757" stroke-width="1.4"/>
-              <polygon points="155,115 148,119 155,123" fill="#d97757"/>
-              <text x="167" y="96" text-anchor="middle" fill="#d97757" font-family="ui-monospace, monospace" font-size="9">gate</text>
+              <line x1="186" y1="119" x2="154" y2="119" class="svg-line-warn"/>
+              <polygon points="155,115 148,119 155,123" class="svg-fill-warn"/>
+              <text x="167" y="96" text-anchor="middle" class="svg-sub-warn">gate</text>
 
-              <line x1="85" y1="135" x2="85" y2="160" stroke="#939ead" stroke-width="1.4"/>
-              <polygon points="81,159 85,166 89,159" fill="#939ead"/>
+              <line x1="85" y1="135" x2="85" y2="160" class="svg-line-muted"/>
+              <polygon points="81,159 85,166 89,159" class="svg-fill-muted"/>
 
-              <rect x="24" y="167" width="306" height="36" rx="4" fill="#0f141a" stroke="#2e3a4a"/>
-              <text x="177" y="183" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="10.5">Ethernet PTP Slaves (Sensors / Peer Nodes)</text>
-              <text x="177" y="196" text-anchor="middle" fill="#939ead" font-family="ui-monospace, monospace" font-size="9.5">Locks to whatever epoch /dev/ptp0 advertises</text>
+              <rect x="24" y="167" width="306" height="36" rx="4" class="svg-card"/>
+              <text x="177" y="183" text-anchor="middle" class="svg-title">Ethernet PTP Slaves (Sensors / Peer Nodes)</text>
+              <text x="177" y="196" text-anchor="middle" class="svg-sub">Locks to whatever epoch /dev/ptp0 advertises</text>
 
               <!-- Right Panel: Step vs Monotonic Plot -->
-              <rect x="364" y="8" width="348" height="212" rx="5" fill="#151b23" stroke="#1e2631"/>
-              <text x="378" y="29" fill="#939ead" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">CLOCK_REALTIME VS. CLOCK_MONOTONIC</text>
+              <rect x="364" y="8" width="348" height="212" rx="5" class="svg-panel"/>
+              <text x="378" y="29" class="svg-heading">CLOCK_REALTIME VS. CLOCK_MONOTONIC</text>
 
               <!-- Axes -->
-              <line x1="414" y1="178" x2="692" y2="178" stroke="#2e3a4a" stroke-width="1.2"/>
-              <line x1="414" y1="46" x2="414" y2="178" stroke="#2e3a4a" stroke-width="1.2"/>
+              <line x1="414" y1="178" x2="692" y2="178" class="svg-line"/>
+              <line x1="414" y1="46" x2="414" y2="178" class="svg-line"/>
 
               <!-- Sync event vertical dashed marker -->
-              <line x1="546" y1="48" x2="546" y2="178" stroke="#3c495b" stroke-width="1" stroke-dasharray="3 3"/>
-              <text x="546" y="192" text-anchor="middle" fill="#939ead" font-family="ui-monospace, monospace" font-size="9.5">sync snap</text>
-              <text x="414" y="192" text-anchor="start" fill="#677281" font-family="ui-monospace, monospace" font-size="9.5">boot</text>
-              <text x="692" y="192" text-anchor="end" fill="#677281" font-family="ui-monospace, monospace" font-size="9.5">uptime -></text>
+              <line x1="546" y1="48" x2="546" y2="178" class="svg-dash"/>
+              <text x="546" y="192" text-anchor="middle" class="svg-sub">sync snap</text>
+              <text x="414" y="192" text-anchor="start" class="svg-faint">boot</text>
+              <text x="692" y="192" text-anchor="end" class="svg-faint">uptime -&gt;</text>
 
               <!-- Y labels -->
-              <text x="408" y="68" text-anchor="end" fill="#d97757" font-family="ui-monospace, monospace" font-size="9.5">2026</text>
-              <text x="408" y="166" text-anchor="end" fill="#d97757" font-family="ui-monospace, monospace" font-size="9.5">1970</text>
+              <text x="408" y="68" text-anchor="end" class="svg-sub-warn">2026</text>
+              <text x="408" y="166" text-anchor="end" class="svg-sub-warn">1970</text>
 
               <!-- CLOCK_REALTIME step line -->
-              <polyline points="414,162 546,162 546,64 686,62" fill="none" stroke="#d97757" stroke-width="2.2"/>
-              <circle cx="546" cy="162" r="3" fill="#d97757"/>
-              <circle cx="546" cy="64" r="3" fill="#d97757"/>
-              <text x="554" y="114" fill="#d97757" font-family="ui-monospace, monospace" font-size="10" font-weight="600">+56 yr step</text>
+              <polyline points="414,162 546,162 546,64 686,62" class="svg-plot-warn"/>
+              <circle cx="546" cy="162" r="3" class="svg-fill-warn"/>
+              <circle cx="546" cy="64" r="3" class="svg-fill-warn"/>
+              <text x="554" y="114" class="svg-sub-warn-bold">+56 yr step</text>
 
               <!-- CLOCK_MONOTONIC steady ramp -->
-              <line x1="414" y1="176" x2="686" y2="122" stroke="#00d4aa" stroke-width="2.2"/>
+              <line x1="414" y1="176" x2="686" y2="122" class="svg-plot-accent"/>
 
               <!-- Legend -->
-              <line x1="382" y1="208" x2="398" y2="208" stroke="#d97757" stroke-width="2.2"/>
-              <text x="404" y="211" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="9.5">CLOCK_REALTIME (steps)</text>
-              <line x1="550" y1="208" x2="566" y2="208" stroke="#00d4aa" stroke-width="2.2"/>
-              <text x="572" y="211" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="9.5">CLOCK_MONOTONIC</text>
+              <line x1="382" y1="208" x2="398" y2="208" class="svg-plot-warn"/>
+              <text x="404" y="211" class="svg-title">CLOCK_REALTIME (steps)</text>
+              <line x1="550" y1="208" x2="566" y2="208" class="svg-plot-accent"/>
+              <text x="572" y="211" class="svg-title">CLOCK_MONOTONIC</text>
             </svg>
             <p class="diagram-caption">Figure 2. Left: Grandmaster clock propagation path and the PHC gate before ptp4l advertises. Right: 56-year wall-clock step versus continuous monotonic uptime.</p>
           </div>
@@ -378,7 +375,7 @@ Restart=on-failure</code></pre>
             Keep the startup order deadlock-free and keep servo roles distinct. Once <code>phc-init.service</code> has seeded <code>/dev/ptp0</code> in TAI and <code>ptp4l.service</code> is up, start continuous <code>phc2sys.service</code> (<code>After=ptp4l.service</code>) to servo <code>/dev/ptp0</code> from <code>CLOCK_REALTIME</code>. Passing <code>-w</code> instructs <code>phc2sys</code> to query the live UTC-TAI offset from <code>ptp4l</code> (so never put <code>phc2sys -w</code> <em>before</em> <code>ptp4l</code>, or they deadlock). Use <code>-F 0.00002</code> (<code>first_step_threshold</code>, 20 microseconds) for initial alignment and <code>-S 0.0</code> (<code>step_threshold</code>) to disable runtime stepping:
           </p>
 
-<pre><code class="language-sh"># Grandmaster continuous servo (runs After=ptp4l.service; slews smoothly after start)
+<pre><code class="language-sh"># GM continuous servo (After=ptp4l.service; slews after start)
 phc2sys -s CLOCK_REALTIME -c /dev/ptp0 -w -F 0.00002 -S 0.0</code></pre>
 
           <p>
@@ -404,16 +401,16 @@ summary_interval        0</code></pre>
 <pre><code class="language-sh"># 1. Confirm system clock and NTP/sync status
 timedatectl status
 
-# 2. Read the NIC PHC directly (verify it is in TAI, not near 0 / 1970)
+# 2. Read NIC PHC directly (verify TAI, not near 0 / 1970)
 phc_ctl /dev/ptp0 get
 
-# 3. Inspect PTP port state, offset, and GM identity via local Unix socket
+# 3. Inspect PTP port state, offset, and GM via Unix socket
 printf "GET CURRENT_DATA_SET\nGET TIME_STATUS_NP\n" | pmc -u -b 0
 
 # 4. Verify systemd actually waited on time-sync.target
 systemd-analyze critical-chain ptp4l.service
 
-# 5. Check whether early boot logs split across 1970 and current year
+# 5. Check if early boot logs split across 1970 and today
 journalctl -b --no-pager | head -n 30</code></pre>
 
           <div class="callout">
