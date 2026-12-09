@@ -1,6 +1,6 @@
-# Giskard Labs (giskardlabs.io)
+# Cem Alp Yapalak (giskardlabs.io)
 
-> Hardware-rooted trust for AI compute and physical systems. Independent clean-room engineering notes by Cem Alp Yapalak (San Francisco Bay Area).
+> Hardware-rooted trust for AI compute and physical systems. Personal engineering notes by Cem Alp Yapalak (San Francisco Bay Area). Named in tribute to Isaac Asimov's R. Giskard Reventlov; unaffiliated with Giskard AI.
 
 ## Summary
 
@@ -17,12 +17,6 @@ Cem Alp Yapalak is a Systems and Platform Security Engineer with 14 years of exp
 
 - [Can an Embedded Linux System Time-Travel to 1970?](https://giskardlabs.io/notes/epoch-0-time-travel/) ([Markdown](https://giskardlabs.io/notes/epoch-0-time-travel/index.md)) (2026-12-06): Unix Epoch 0, systemd boot ordering, PTP hardware clocks, and why uncalibrated boot clocks break TLS, logs, and sensor timestamps.
 
-## Upcoming Clean-Room Labs
-
-- **Hardened Embedded Linux for EU CRA (Dec 2027): Yocto, dm-verity, RAUC & SPDX** (next): Reproducible Yocto builds, cryptographic rootfs integrity, A/B OTA rollback, and automated SPDX/OpenVEX vulnerability tracking.
-- **Sniffing Unencrypted LUKS Keys Off a Discrete SPI TPM 2.0 Bus** (queued): Logic-analyzer capture on a clean-room embedded Linux bench, showing plaintext SPI TPM key release and closing the gap with session encryption.
-- **Breaking and Hardening a Boot Check via Crowbar Voltage Glitching** (queued): Bench fault-injection experiment bypassing a naive C boot check, paired with hardened C countermeasures and measured glitch-success benchmarks.
-
 ## Canonical Links & Security Posture
 
 - Website: https://giskardlabs.io/
@@ -32,3 +26,10 @@ Cem Alp Yapalak is a Systems and Platform Security Engineer with 14 years of exp
 - LinkedIn: https://www.linkedin.com/in/cemyapalak/
 - X: https://x.com/cemyapalak
 - Contact Security: No personal email or phone numbers are published on this host. Strict CSP, zero cookies, static HTML/CSS only.
+
+## Optional
+
+Planned clean-room bench notes (not yet published):
+- Hardened Embedded Linux for EU CRA (Dec 2027): Yocto, dm-verity, RAUC, and SPDX (in progress, not yet published).
+- Sniffing Unencrypted LUKS Keys Off a Discrete SPI TPM 2.0 Bus (planned, not yet published).
+- Breaking and Hardening a Boot Check via Crowbar Voltage Glitching (planned, not yet published).
