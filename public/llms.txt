@@ -23,7 +23,6 @@ Cem Alp Yapalak is a Systems and Platform Security Engineer with 14 years of exp
 - Security Policy (RFC 9116): https://giskardlabs.io/.well-known/security.txt
 - Atom Feed: https://giskardlabs.io/atom.xml
 - Sitemap: https://giskardlabs.io/sitemap.xml
-- LinkedIn: https://www.linkedin.com/in/cemyapalak/
 - X: https://x.com/cemyapalak
 - Contact Security: No personal email or phone numbers are published on this host. Strict CSP, zero cookies, static HTML/CSS only.
 
